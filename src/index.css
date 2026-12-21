@@ -10,7 +10,37 @@ body {
   background: #111;
 }
 
+.map-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
 .map {
   position: absolute;
   inset: 0;
+}
+
+.map-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(20, 20, 24, 0.92);
+  color: #f2f2f2;
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.map-tooltip-name {
+  font-weight: 600;
+}
+
+.map-tooltip-mode {
+  color: #aaa;
+  font-size: 12px;
 }

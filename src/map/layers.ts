@@ -1,30 +1,49 @@
-import type { Layer } from "@deck.gl/core";
-import { ScatterplotLayer } from "@deck.gl/layers";
+import type { Color, Layer } from "@deck.gl/core";
+import { IconLayer } from "@deck.gl/layers";
+import { getModeStyle } from "./modes";
+import { STOP_ICON, STOP_ICON_ATLAS, STOP_ICON_MAPPING } from "./stopIcon";
+import type { Stop, StopDataset } from "./stops";
 
-type Landmark = {
-  name: string;
-  position: [longitude: number, latitude: number];
+export type LoadedDataset = {
+  dataset: StopDataset;
+  stops: Stop[];
 };
 
-const LANDMARKS: Landmark[] = [
-  { name: "Flinders Street Station", position: [144.9671, -37.8183] },
-];
+export function stopLayerId(dataset: StopDataset): string {
+  return `stops-${dataset.id}`;
+}
 
-export function createLayers(): Layer[] {
-  return [
-    new ScatterplotLayer<Landmark>({
-      id: "landmarks",
-      data: LANDMARKS,
-      getPosition: (d) => d.position,
-      getRadius: 120,
-      radiusMinPixels: 12,
-      getFillColor: [255, 170, 0, 235],
-      getLineColor: [255, 255, 255],
-      lineWidthMinPixels: 2,
-      stroked: true,
-      pickable: true,
-      // Prevents z-fighting against MapLibre's shared depth buffer in interleaved mode
-      parameters: { depthCompare: "always" },
-    }),
-  ];
+function hexToColor(hex: string): Color {
+  const value = Number.parseInt(hex.replace("#", ""), 16);
+  return [(value >> 16) & 255, (value >> 8) & 255, value & 255, 255];
+}
+
+function createStopLayer({ dataset, stops }: LoadedDataset): Layer {
+  const style = getModeStyle(dataset.id);
+  const color = hexToColor(dataset.colour);
+  return new IconLayer<Stop>({
+    id: stopLayerId(dataset),
+    data: stops,
+    iconAtlas: STOP_ICON_ATLAS,
+    iconMapping: STOP_ICON_MAPPING,
+    getIcon: () => STOP_ICON,
+    getPosition: (stop) => [stop[2], stop[3]],
+    getColor: color,
+    getSize: style.sizeMeters,
+    sizeUnits: "meters",
+    sizeMinPixels: style.minPixels,
+    sizeMaxPixels: style.maxPixels,
+    billboard: true,
+    pickable: true,
+    autoHighlight: true,
+    highlightColor: [255, 255, 255, 255],
+    // Prevents z-fighting against MapLibre's shared depth buffer in interleaved mode
+    parameters: { depthCompare: "always" },
+  });
+}
+
+export function createLayers(datasets: Iterable<LoadedDataset>): Layer[] {
+  return [...datasets]
+    .sort((a, b) => getModeStyle(a.dataset.id).drawOrder - getModeStyle(b.dataset.id).drawOrder)
+    .map(createStopLayer);
 }

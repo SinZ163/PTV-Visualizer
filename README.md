@@ -75,6 +75,16 @@ Each numbered folder holds one transport mode:
 
 PTV updates the feed regularly. To refresh your local copy, run the same commands again.
 
+### Generating Map Data
+
+The map loads compact JSON generated from the extracted feed. After populating `data/`, run:
+
+```bash
+npm run build:stops
+```
+
+This writes one file per transport mode plus a `manifest.json` to `public/data/stops/`, which is gitignored. Re-run it whenever the GTFS data is refreshed.
+
 ## Available Scripts
 
 | Command | Description |
@@ -83,6 +93,7 @@ PTV updates the feed regularly. To refresh your local copy, run the same command
 | `npm run build` | Run TypeScript type-checking and build for production (`dist/`) |
 | `npm run preview` | Preview the production build locally |
 | `npm run typecheck` | Run TypeScript type-checking without emitting files |
+| `npm run build:stops` | Generate per-mode stop JSON in `public/data/stops/` from `data/gtfs/` |
 
 ## Project Structure
 
@@ -91,6 +102,8 @@ PTV updates the feed regularly. To refresh your local copy, run the same command
 ├── data/               # PTV GTFS data (gitignored, see "Populating Data")
 ├── index.html          # Application HTML entry point
 ├── package.json        # Dependencies and npm scripts
+├── public/data/        # Generated map data (gitignored, see "Generating Map Data")
+├── scripts/            # Data preprocessing scripts
 ├── tsconfig.json       # TypeScript configuration
 ├── vite.config.ts      # Vite and SolidJS plugin configuration
 └── src/                # Application source code
