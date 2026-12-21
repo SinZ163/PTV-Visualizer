@@ -10,7 +10,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@deck.gl/core": "^9.4.2",
+    "@deck.gl/layers": "^9.4.2",
+    "@deck.gl/maplibre": "^9.4.2",
     "@solidjs/web": "^2.0.6",
+    "maplibre-gl": "^6.23.0",
     "solid-js": "^2.0.6"
   },
   "devDependencies": {

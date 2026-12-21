@@ -1,10 +1,16 @@
-body {
+html,
+body,
+#root {
+  height: 100%;
   margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #f7f7f7;
-  color: #222;
 }
 
-main {
-  padding: 2rem;
+body {
+  font-family: system-ui, sans-serif;
+  background: #111;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
 }

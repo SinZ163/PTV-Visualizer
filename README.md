@@ -7,6 +7,8 @@ A web-based visualiser for Public Transport Victoria (PTV) GTFS (General Transit
 - [SolidJS](https://www.solidjs.com/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Vite](https://vite.dev/)
+- [MapLibre GL JS](https://maplibre.org/) with [VersaTiles](https://versatiles.org/) base map styles
+- [deck.gl](https://deck.gl/) for data layers, interleaved into the MapLibre map
 
 ## Getting Started
 
