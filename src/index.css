@@ -44,3 +44,643 @@ body {
   color: #aaa;
   font-size: 12px;
 }
+
+/* Timetable controls */
+
+.app {
+  position: absolute;
+  inset: 0;
+  --accent: #4ea3ff;
+  --text: #e9ebf0;
+  --text-muted: #9aa1ad;
+  --surface-hover: rgba(255, 255, 255, 0.08);
+}
+
+.top-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  /* Leaves room for MapLibre's navigation control in the top-right corner. */
+  right: 52px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.top-bar > * {
+  pointer-events: auto;
+}
+
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background: rgba(16, 18, 24, 0.74);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.top-bar button,
+.top-bar select {
+  font: inherit;
+  color: inherit;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon.filled {
+  fill: currentColor;
+  stroke: none;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon-button:hover:not(:disabled),
+.text-button:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.icon-button:disabled,
+.text-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.top-bar :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.text-button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Date picker */
+
+.date-picker {
+  position: relative;
+  flex: none;
+}
+
+.date-picker-bar {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 6px 0 4px;
+  box-sizing: border-box;
+}
+
+.date-picker-bar.active {
+  border-color: rgba(78, 163, 255, 0.45);
+}
+
+.date-picker-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.date-picker-toggle:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.date-picker-toggle:disabled {
+  cursor: default;
+}
+
+.date-picker-toggle .icon {
+  color: var(--accent);
+}
+
+.date-picker-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.date-picker-caption {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.date-picker-value {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.date-picker-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 280px;
+  padding: 10px 12px 8px;
+}
+
+.date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.date-picker-month {
+  font-weight: 600;
+}
+
+.date-picker-range {
+  margin: 2px 0 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.date-picker-weekday {
+  padding: 4px 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.date-picker-day {
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.date-picker-day:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.date-picker-day:disabled {
+  color: rgba(233, 235, 240, 0.22);
+  cursor: default;
+}
+
+.date-picker-day.today {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.date-picker-day.selected {
+  border-color: transparent;
+  background: var(--accent);
+  color: #08111d;
+  font-weight: 700;
+}
+
+.date-picker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.date-picker-hint {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Timeline */
+
+.timeline {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.timeline-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #08111d;
+}
+
+.timeline-play:hover:not(:disabled) {
+  background: #79b9ff;
+}
+
+.timeline-clock {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex: none;
+  min-width: 92px;
+}
+
+.timeline-time {
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-day-offset {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(78, 163, 255, 0.18);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.timeline-track {
+  position: relative;
+  flex: 1;
+  min-width: 120px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.timeline-slider {
+  --progress: 0%;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.timeline-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--progress),
+    rgba(255, 255, 255, 0.16) var(--progress)
+  );
+}
+
+.timeline-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.timeline-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.timeline-slider::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 2px solid #08111d;
+  border-radius: 50%;
+  background: #fff;
+  -webkit-appearance: none;
+}
+
+.timeline-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #08111d;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.timeline-ticks {
+  position: relative;
+  height: 12px;
+  margin: 0 7px;
+}
+
+.timeline-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.timeline-tick.next-day {
+  color: rgba(78, 163, 255, 0.75);
+}
+
+.timeline-speed select {
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.timeline-speed option {
+  background: #16181f;
+}
+
+.timeline-quality {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+}
+
+.timeline-loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .top-bar {
+    flex-wrap: wrap;
+  }
+
+  /* Two rows: controls on top, full-width slider underneath. */
+  .timeline {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    max-width: 100%;
+    height: auto;
+    padding: 6px 8px;
+    row-gap: 2px;
+  }
+
+  /* Pushes the speed selector (and anything after it) to the right edge. */
+  .timeline-speed {
+    margin-left: auto;
+  }
+
+  .timeline-track {
+    order: 1;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    padding: 2px 0 0;
+  }
+
+  .timeline-loading span:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 3-hour ticks collide on narrow sliders; keep only the 6-hour labels. */
+  .timeline-tick:nth-child(even) {
+    display: none;
+  }
+}
+
+/* Layers (mode visibility) menu */
+
+.mode-menu {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 3;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.mode-menu button {
+  font: inherit;
+  color: inherit;
+}
+
+.mode-menu :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.mode-menu-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.mode-menu-toggle:hover,
+.mode-menu-toggle.active {
+  background: rgba(28, 31, 40, 0.86);
+}
+
+.mode-menu-toggle.filtered {
+  border-color: rgba(78, 163, 255, 0.45);
+}
+
+.mode-menu-toggle .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+
+.mode-menu-badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 24px;
+  padding: 1px 5px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #08111d;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.mode-menu-popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: 232px;
+  max-width: calc(100vw - 20px);
+  padding: 10px 8px 6px;
+  box-sizing: border-box;
+}
+
+.mode-menu-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 6px 6px;
+}
+
+.mode-menu-title {
+  font-weight: 600;
+}
+
+.mode-menu-count {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mode-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mode-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mode-menu-item:hover {
+  background: var(--surface-hover);
+}
+
+.mode-menu-checkbox {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.mode-menu-swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+  transition: opacity 0.15s;
+}
+
+.mode-menu-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mode-menu-item.off .mode-menu-name {
+  color: var(--text-muted);
+}
+
+.mode-menu-item.off .mode-menu-swatch {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 2px currentColor;
+  opacity: 0.6;
+}
+
+.mode-menu-empty {
+  padding: 6px;
+  color: var(--text-muted);
+}
+
+.mode-menu-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 640px) {
+  /* MapLibre's attribution bar spans the full width along the bottom on phones. */
+  .mode-menu {
+    bottom: 44px;
+  }
+}

@@ -1,3 +1,5 @@
+import { fetchDataManifest, fetchJson, resolveSibling } from "./data";
+
 export type Stop = [id: string, name: string, longitude: number, latitude: number];
 
 export type StopDataset = {
@@ -8,20 +10,18 @@ export type StopDataset = {
   file: string;
 };
 
-const STOPS_URL = `${import.meta.env.BASE_URL}data/stops/`;
+/** Path of the stops index, remembered so {@link fetchStops} resolves files next to it. */
+let indexPath: Promise<string> | undefined;
 
-async function fetchJson<T>(path: string, signal: AbortSignal): Promise<T> {
-  const response = await fetch(`${STOPS_URL}${path}`, { signal });
-  if (!response.ok) {
-    throw new Error(`Failed to load ${path}: ${response.status} ${response.statusText}`);
-  }
-  return response.json() as Promise<T>;
+function stopsIndexPath(): Promise<string> {
+  indexPath ??= fetchDataManifest().then((manifest) => manifest.stops);
+  return indexPath;
 }
 
-export function fetchStopManifest(signal: AbortSignal): Promise<StopDataset[]> {
-  return fetchJson("manifest.json", signal);
+export async function fetchStopManifest(signal: AbortSignal): Promise<StopDataset[]> {
+  return fetchJson(await stopsIndexPath(), signal);
 }
 
-export function fetchStops(dataset: StopDataset, signal: AbortSignal): Promise<Stop[]> {
-  return fetchJson(dataset.file, signal);
+export async function fetchStops(dataset: StopDataset, signal: AbortSignal): Promise<Stop[]> {
+  return fetchJson(resolveSibling(await stopsIndexPath(), dataset.file), signal);
 }

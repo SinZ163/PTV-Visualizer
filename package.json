@@ -8,10 +8,13 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "build:stops": "node scripts/build-stops.mjs"
+    "build:stops": "node scripts/build-stops.mjs",
+    "build:shapes": "node scripts/build-shapes.mjs",
+    "build:trips": "node scripts/build-trips.mjs"
   },
   "dependencies": {
     "@deck.gl/core": "^9.4.2",
+    "@deck.gl/geo-layers": "^9.4.2",
     "@deck.gl/layers": "^9.4.2",
     "@deck.gl/maplibre": "^9.4.2",
     "@solidjs/web": "^2.0.6",

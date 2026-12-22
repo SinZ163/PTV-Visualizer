@@ -8,72 +8,17 @@
 // so each station renders as a single marker.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { csvRecords } from "./lib/csv.mjs";
+import { MODES, PUBLIC_DATA_DIR, gtfsFile } from "./lib/modes.mjs";
+import { writeRootManifest } from "./lib/root-manifest.mjs";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const GTFS_DIR = join(ROOT, "data", "gtfs");
-const OUT_DIR = join(ROOT, "public", "data", "stops");
-
-const MODES = [
-  { id: "1", name: "V/Line train", colour: "#8F1A95" },
-  { id: "2", name: "Metro train", colour: "#0072CE" },
-  { id: "3", name: "Tram", colour: "#78BE20" },
-  { id: "4", name: "Metro bus", colour: "#FF8200" },
-  { id: "5", name: "Regional coach", colour: "#C084FC" },
-  { id: "6", name: "Regional bus", colour: "#FFC72C" },
-  { id: "10", name: "The Overland", colour: "#C2185B" },
-  { id: "11", name: "SkyBus", colour: "#E4002B" },
-];
+const OUT_DIR = join(PUBLIC_DATA_DIR, "stops");
 
 const COORD_DECIMALS = 6;
 
-function parseCsv(text) {
-  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
-  const rows = [];
-  let row = [];
-  let field = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else {
-          quoted = false;
-        }
-      } else {
-        field += c;
-      }
-    } else if (c === '"') {
-      quoted = true;
-    } else if (c === ",") {
-      row.push(field);
-      field = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = "";
-    } else {
-      field += c;
-    }
-  }
-  if (field !== "" || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-  return rows.filter((r) => !(r.length === 1 && r[0] === ""));
-}
-
 function readStops(modeId) {
-  const [header, ...rows] = parseCsv(
-    readFileSync(join(GTFS_DIR, modeId, "google_transit", "stops.txt"), "utf8"),
-  );
-  return rows.map((r) => Object.fromEntries(header.map((key, i) => [key, r[i] ?? ""])));
+  return csvRecords(readFileSync(gtfsFile(modeId, "stops.txt"), "utf8"));
 }
 
 function round(value) {
@@ -127,3 +72,5 @@ for (const mode of MODES) {
 
 writeFileSync(join(OUT_DIR, "manifest.json"), JSON.stringify(manifest, null, 2));
 console.log(`Wrote ${manifest.length} datasets and manifest.json to ${OUT_DIR}`);
+
+writeRootManifest();

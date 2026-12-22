@@ -81,9 +81,13 @@ The map loads compact JSON generated from the extracted feed. After populating `
 
 ```bash
 npm run build:stops
+npm run build:shapes
+npm run build:trips
 ```
 
-This writes one file per transport mode plus a `manifest.json` to `public/data/stops/`, which is gitignored. Re-run it whenever the GTFS data is refreshed.
+These write one file per transport mode plus a `manifest.json` to `public/data/stops/`, `public/data/shapes/` and `public/data/trips/`, which are gitignored. Re-run them whenever the GTFS data is refreshed. `build:shapes` streams roughly 750 MB of `shapes.txt` and takes a minute or two; `build:trips` also streams about 1.7 GB of `stop_times.txt` and takes several minutes.
+
+Picking a date in the timetable control replaces the static routes with animated vehicles for that service day, with a timeline along the top to play, pause, scrub and change speed.
 
 ## Available Scripts
 
@@ -94,6 +98,8 @@ This writes one file per transport mode plus a `manifest.json` to `public/data/s
 | `npm run preview` | Preview the production build locally |
 | `npm run typecheck` | Run TypeScript type-checking without emitting files |
 | `npm run build:stops` | Generate per-mode stop JSON in `public/data/stops/` from `data/gtfs/` |
+| `npm run build:shapes` | Generate per-mode route shape JSON in `public/data/shapes/` from `data/gtfs/` |
+| `npm run build:trips` | Generate per-mode binary trip schedules in `public/data/trips/` from `data/gtfs/` |
 
 ## Project Structure
 
